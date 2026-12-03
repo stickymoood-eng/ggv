@@ -17,7 +17,7 @@ if (!existsSync(join(outDir, "index.html"))) {
 }
 
 /** Pages a player can open the game from; the others (press kit, admin) need the network anyway */
-const PAGES = ["index.html", "play.html", "download.html", "privacy.html"];
+const PAGES = ["index.html", "play.html", "select.html", "rally.html", "download.html", "privacy.html"];
 /**
  * Build output no page loads to run: source maps, the TypeScript of a worker Turbopack emits beside its script, the
  * images crawlers fetch for a link preview, and dotfiles a file manager leaves (.DS_Store)
