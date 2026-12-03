@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Choose a vehicle", alternates: { can
 const MODES = [
   { name: "F1 Racing", note: "The circuit simulator: practice, races and multiplayer.", href: "/play" },
   { name: "Rally Racing", note: "Mountain and forest stages, and the same car on F1 circuits.", href: "/rally" },
-  { name: "Go-Kart Racing", note: "Not built yet.", href: null },
+  { name: "Go-Kart Racing", note: "125cc kart with centrifugal clutch — lightweight, low to the ground.", href: "/kart" },
   { name: "FPV Drone", note: "Opens the circuit simulator: start a practice session, then press V.", href: "/play" },
 ] as const;
 
