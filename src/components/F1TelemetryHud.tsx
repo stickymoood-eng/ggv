@@ -666,7 +666,7 @@ export const F1TelemetryHud: React.FC<F1TelemetryHudProps> = (props) => {
     <HudRunProvider t={telemetry} sessionSeq={props.sessionSeq}>
     {/* The corner groups keep clear of a notch and the home indicator, and past 2.4:1 (a 32:9 screen) they keep to
         a centred frame instead of the far edges. What belongs to the whole window is fixed to it instead. */}
-    <div
+    <div data-car-hud
       ref={hudRootRef}
       data-hud-root=""
       inert={hudMode === "hidden"}

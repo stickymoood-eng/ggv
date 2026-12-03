@@ -1434,3 +1434,8 @@ body {
   letter-spacing: 0.06em;
   line-height: 1;
 }
+
+/* Drone mode has its own read-outs */
+html[data-drone-mode] [data-car-hud] {
+  display: none;
+}

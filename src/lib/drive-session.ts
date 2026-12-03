@@ -191,6 +191,7 @@ import { pitBoxIndex } from "@/lib/sim/pit/ai-pit";
 import { createPitBoxVisual } from "@/lib/render/pit-box-visual";
 import { VrPresenter } from "@/lib/vr/vr-presenter";
 import { isStandaloneHeadset, mobileClassGpu } from "@/lib/vr/headset";
+import { DroneMode } from "@/lib/drone/mode";
 import { driveModel as driveVrHud, headsetPanel, menuModel as menuVrHud, pausedModel as pausedVrHud } from "@/lib/vr/vr-hud";
 import { headsetTookPress } from "@/lib/vr/xr-pad";
 import type {
@@ -2700,6 +2701,25 @@ export class DriveSession {
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("pointerdown", onCursorPointerDown);
     document.addEventListener("mouseleave", onCursorLeave);
+    // The FPV quad (V): see lib/drone/mode.ts
+    const droneGroundHit = createGroundHit();
+    const droneMode = new DroneMode({
+      scene,
+      camera,
+      carPose: () => ({ position: physics.worldPosition, quaternion: physics.worldQuaternion }),
+      groundAt: (x, z, probeY) => {
+        const ground = physics.groundQuery;
+        if (!ground) return physics.worldPosition.y;
+        return ground.query(x, z, probeY, droneGroundHit) ? droneGroundHit.height : null;
+      },
+      driving: () => !disposed && appPhaseNow === "driving" && !this.snapshot.paused && !this.snapshot.seatPanel,
+      refusal: () =>
+        raceNow().kind !== "practice" || quali !== null || isInOnlineRoom(multiplayerSync.status, peersOnTrack)
+          ? "Drone mode is for solo practice only"
+          : renderer.xr.isPresenting
+            ? "Drone mode does not support VR yet"
+            : null,
+    });
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
 
@@ -3539,6 +3559,17 @@ export class DriveSession {
       // Handed back: the driving keys still down hold from this frame, not from the browser's first key repeat
       if (frozenLastFrame && !frozen && driving && !podium.playing) restoreHeldKeys();
       frozenLastFrame = frozen;
+      // While the quad flies the car is parked: no car physics, camera rig or car sound
+      if (droneMode.active) {
+        if (inMenu || raceNow().kind !== "practice" || quali !== null || isInOnlineRoom(multiplayerSync.status, peersOnTrack)) {
+          droneMode.exit();
+        } else {
+          audio?.setPaused(true);
+          droneMode.frame(dtSeconds, pads, frozen || replaying, settings.audio.muted ? 0 : settings.audio.volume);
+          if (draw) postFx.render(drawDtS);
+          return;
+        }
+      }
       const freeCamControl = !inMenu && !frozen && !podium.playing && !renderer.xr.isPresenting && cameraOverride === "free";
       const cursorEligible =
         driving &&
@@ -5635,6 +5666,7 @@ export class DriveSession {
       window.removeEventListener("pointerdown", onCursorPointerDown);
       document.removeEventListener("mouseleave", onCursorLeave);
       setCursorHidden(false);
+      droneMode.dispose();
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("resize", onResize);

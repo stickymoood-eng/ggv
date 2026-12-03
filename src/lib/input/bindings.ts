@@ -159,7 +159,8 @@ export const DEFAULT_KEY_BINDINGS: KeyBindings = {
   // N is Neutral: K, free in the car and in the menus
   nextTrack: ["KeyK"],
   autopilot: ["KeyP"],
-  mouseSteer: ["KeyV"],
+  // V switches between the car and the drone (lib/drone/mode.ts)
+  mouseSteer: ["Comma"],
   restart: ["Backspace"],
   // Outside a race: the lap starts over at speed (in a race it does nothing)
   flyingLap: ["KeyL"],

@@ -30,6 +30,7 @@ export const STORAGE_KEYS: readonly { key: string; holds: string }[] = [
   { key: "bugesera.driverKey", holds: "the driver key that signs online laps" },
   { key: "lc.garage.chassis.<car>", holds: "car setup per car" },
   { key: "lc.garage.presets.<car>", holds: "saved setups per car" },
+  { key: "bugesera.droneAxes", holds: "drone radio calibration" },
   { key: "lc.mfdPage", holds: "the MFD page last open" },
   { key: "lc.seatHintCars", holds: "cars whose seat hint has shown" },
   { key: "lc.boardBest", holds: "best online lap per board" },

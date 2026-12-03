@@ -57,6 +57,7 @@ export const KEY_CLASSES: Readonly<Record<string, KeyClass>> = {
   // Credentials and network: each device keeps its own key and registers it with the account
   "bugesera.driverKey": "device",
   "bugesera.turn": "device",
+  "bugesera.droneAxes": "device",
   "lc.roomHostToken": "device",
   // Hardware
   "bugesera.gpu": "device",
