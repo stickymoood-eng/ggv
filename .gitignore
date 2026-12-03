@@ -90,3 +90,7 @@ UI-RESEARCH-*.md
 
 # Renders of cars wearing their livery templates (scripts/cars/build-livery-templates.ts checks), for review only
 /docs/livery-templates/_checks/
+
+# Map outline circuits are kept (scripts/tracks/build-outline-tracks.mjs)
+!/public/tracks/outline_*
+!/public/tracks/outline_*/**

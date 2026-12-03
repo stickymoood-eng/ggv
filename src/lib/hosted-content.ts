@@ -11,7 +11,40 @@ export const HOSTED_CONTENT = process.env.NEXT_PUBLIC_HOSTED_CONTENT === "1";
 export const REPO_CAR_IDS: ReadonlySet<string> = new Set(["lc26", "lc25"]);
 
 /** The circuits in the repository */
-export const REPO_TRACK_IDS: ReadonlySet<string> = new Set(["rwanda_official_short", "rwanda_official"]);
+export const REPO_TRACK_IDS: ReadonlySet<string> = new Set([
+  "rwanda_official_short",
+  "rwanda_official",
+  // Map outlines (scripts/tracks/build-outline-tracks.mjs)
+  "outline_monaco",
+  "outline_zandvoort",
+  "outline_hungaroring",
+  "outline_austin",
+  "outline_shanghai",
+  "outline_interlagos",
+  "outline_mexico_city",
+  "outline_marina_bay",
+  "outline_barcelona",
+  "outline_miami",
+  "outline_suzuka",
+  "outline_lusail",
+  "outline_yas_marina",
+  "outline_silverstone",
+  "outline_bahrain",
+  "outline_montreal",
+  "outline_jeddah",
+  "outline_spa",
+  "outline_albert_park",
+  "outline_baku",
+  "outline_imola",
+  "outline_spielberg",
+  "outline_las_vegas",
+  "outline_monza",
+  "outline_algarve",
+  "outline_estoril",
+  "outline_jacarepagua",
+  "outline_mugello",
+  "outline_buenos_aires",
+]);
 
 /** Whether this copy lists a car */
 export const carListed = (id: string): boolean => HOSTED_CONTENT || REPO_CAR_IDS.has(id);

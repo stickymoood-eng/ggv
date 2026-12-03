@@ -785,5 +785,591 @@
     "quality": "sim",
     "defaultTimeOfDay": "night",
     "unlisted": true
+  },
+  {
+    "id": "outline_monaco",
+    "name": "Monaco",
+    "layout": "Outline (flat)",
+    "country": "Monaco",
+    "city": "Monte Carlo",
+    "lengthM": 3337,
+    "turns": 21,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_monaco/track_data.json",
+    "credit": {
+      "title": "Circuit de Monaco outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab",
+    "type": "street"
+  },
+  {
+    "id": "outline_zandvoort",
+    "name": "Zandvoort",
+    "layout": "Outline (flat)",
+    "country": "Netherlands",
+    "city": "Zandvoort",
+    "lengthM": 4259,
+    "turns": 14,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_zandvoort/track_data.json",
+    "credit": {
+      "title": "Circuit Zandvoort outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_hungaroring",
+    "name": "Hungaroring",
+    "layout": "Outline (flat)",
+    "country": "Hungary",
+    "city": "Budapest",
+    "lengthM": 4381,
+    "turns": 14,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_hungaroring/track_data.json",
+    "credit": {
+      "title": "Hungaroring outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_austin",
+    "name": "Circuit of the Americas",
+    "layout": "Outline (flat)",
+    "country": "USA",
+    "city": "Austin",
+    "lengthM": 5514,
+    "turns": 21,
+    "direction": "anticlockwise",
+    "dataUrl": "/tracks/outline_austin/track_data.json",
+    "credit": {
+      "title": "Circuit of the Americas outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_shanghai",
+    "name": "Shanghai",
+    "layout": "Outline (flat)",
+    "country": "China",
+    "city": "Shanghai",
+    "lengthM": 5451,
+    "turns": 17,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_shanghai/track_data.json",
+    "credit": {
+      "title": "Shanghai International Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_interlagos",
+    "name": "Interlagos",
+    "layout": "Outline (flat)",
+    "country": "Brazil",
+    "city": "São Paulo",
+    "lengthM": 4309,
+    "turns": 15,
+    "direction": "anticlockwise",
+    "dataUrl": "/tracks/outline_interlagos/track_data.json",
+    "credit": {
+      "title": "Autódromo José Carlos Pace - Interlagos outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_mexico_city",
+    "name": "Hermanos Rodríguez",
+    "layout": "Outline (flat)",
+    "country": "Mexico",
+    "city": "Mexico City",
+    "lengthM": 4304,
+    "turns": 15,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_mexico_city/track_data.json",
+    "credit": {
+      "title": "Autódromo Hermanos Rodríguez outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_marina_bay",
+    "name": "Marina Bay",
+    "layout": "Outline (flat)",
+    "country": "Singapore",
+    "city": "Singapore",
+    "lengthM": 4928,
+    "turns": 20,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_marina_bay/track_data.json",
+    "credit": {
+      "title": "Marina Bay Street Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab",
+    "type": "street"
+  },
+  {
+    "id": "outline_barcelona",
+    "name": "Barcelona-Catalunya",
+    "layout": "Outline (flat)",
+    "country": "Spain",
+    "city": "Barcelona",
+    "lengthM": 4655,
+    "turns": 14,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_barcelona/track_data.json",
+    "credit": {
+      "title": "Circuit de Barcelona-Catalunya outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_miami",
+    "name": "Miami",
+    "layout": "Outline (flat)",
+    "country": "USA",
+    "city": "Miami",
+    "lengthM": 5412,
+    "turns": 17,
+    "direction": "anticlockwise",
+    "dataUrl": "/tracks/outline_miami/track_data.json",
+    "credit": {
+      "title": "Miami International Autodrome outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab",
+    "type": "street"
+  },
+  {
+    "id": "outline_suzuka",
+    "name": "Suzuka",
+    "layout": "Outline (flat)",
+    "country": "Japan",
+    "city": "Suzuka",
+    "lengthM": 5807,
+    "turns": 18,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_suzuka/track_data.json",
+    "credit": {
+      "title": "Suzuka International Racing Course outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_lusail",
+    "name": "Lusail",
+    "layout": "Outline (flat)",
+    "country": "Qatar",
+    "city": "Lusail",
+    "lengthM": 5380,
+    "turns": 14,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_lusail/track_data.json",
+    "credit": {
+      "title": "Losail International Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_yas_marina",
+    "name": "Yas Marina",
+    "layout": "Outline (flat)",
+    "country": "United Arab Emirates",
+    "city": "Abu Dhabi",
+    "lengthM": 5281,
+    "turns": 14,
+    "direction": "anticlockwise",
+    "dataUrl": "/tracks/outline_yas_marina/track_data.json",
+    "credit": {
+      "title": "Yas Marina Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_silverstone",
+    "name": "Silverstone",
+    "layout": "Outline (flat)",
+    "country": "United Kingdom",
+    "city": "Silverstone",
+    "lengthM": 5891,
+    "turns": 15,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_silverstone/track_data.json",
+    "credit": {
+      "title": "Silverstone Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_bahrain",
+    "name": "Bahrain",
+    "layout": "Outline (flat)",
+    "country": "Bahrain",
+    "city": "Sakhir",
+    "lengthM": 5412,
+    "turns": 15,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_bahrain/track_data.json",
+    "credit": {
+      "title": "Bahrain International Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_montreal",
+    "name": "Gilles-Villeneuve",
+    "layout": "Outline (flat)",
+    "country": "Canada",
+    "city": "Montreal",
+    "lengthM": 4361,
+    "turns": 12,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_montreal/track_data.json",
+    "credit": {
+      "title": "Circuit Gilles-Villeneuve outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_jeddah",
+    "name": "Jeddah Corniche",
+    "layout": "Outline (flat)",
+    "country": "Saudi Arabia",
+    "city": "Jeddah",
+    "lengthM": 6175,
+    "turns": 19,
+    "direction": "anticlockwise",
+    "dataUrl": "/tracks/outline_jeddah/track_data.json",
+    "credit": {
+      "title": "Jeddah Corniche Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab",
+    "type": "street"
+  },
+  {
+    "id": "outline_spa",
+    "name": "Spa-Francorchamps",
+    "layout": "Outline (flat)",
+    "country": "Belgium",
+    "city": "Spa",
+    "lengthM": 7004,
+    "turns": 16,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_spa/track_data.json",
+    "credit": {
+      "title": "Circuit de Spa-Francorchamps outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_albert_park",
+    "name": "Albert Park",
+    "layout": "Outline (flat)",
+    "country": "Australia",
+    "city": "Melbourne",
+    "lengthM": 5278,
+    "turns": 14,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_albert_park/track_data.json",
+    "credit": {
+      "title": "Albert Park Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_baku",
+    "name": "Baku",
+    "layout": "Outline (flat)",
+    "country": "Azerbaijan",
+    "city": "Baku",
+    "lengthM": 6003,
+    "turns": 17,
+    "direction": "anticlockwise",
+    "dataUrl": "/tracks/outline_baku/track_data.json",
+    "credit": {
+      "title": "Baku City Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab",
+    "type": "street"
+  },
+  {
+    "id": "outline_imola",
+    "name": "Imola",
+    "layout": "Outline (flat)",
+    "country": "Italy",
+    "city": "Imola",
+    "lengthM": 4909,
+    "turns": 13,
+    "direction": "anticlockwise",
+    "dataUrl": "/tracks/outline_imola/track_data.json",
+    "credit": {
+      "title": "Autodromo Enzo e Dino Ferrari outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_spielberg",
+    "name": "Red Bull Ring",
+    "layout": "Outline (flat)",
+    "country": "Austria",
+    "city": "Spielberg",
+    "lengthM": 4318,
+    "turns": 7,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_spielberg/track_data.json",
+    "credit": {
+      "title": "Red Bull Ring outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_las_vegas",
+    "name": "Las Vegas",
+    "layout": "Outline (flat)",
+    "country": "USA",
+    "city": "Las Vegas",
+    "lengthM": 6201,
+    "turns": 13,
+    "direction": "anticlockwise",
+    "dataUrl": "/tracks/outline_las_vegas/track_data.json",
+    "credit": {
+      "title": "Las Vegas Street Circuit outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab",
+    "type": "street"
+  },
+  {
+    "id": "outline_monza",
+    "name": "Monza",
+    "layout": "Outline (flat)",
+    "country": "Italy",
+    "city": "Monza",
+    "lengthM": 5793,
+    "turns": 10,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_monza/track_data.json",
+    "credit": {
+      "title": "Autodromo Nazionale Monza outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_algarve",
+    "name": "Algarve",
+    "layout": "Outline (flat)",
+    "country": "Portugal",
+    "city": "Portimão",
+    "lengthM": 4653,
+    "turns": 14,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_algarve/track_data.json",
+    "credit": {
+      "title": "Autódromo Internacional do Algarve outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_estoril",
+    "name": "Estoril",
+    "layout": "Outline (flat)",
+    "country": "Portugal",
+    "city": "Estoril",
+    "lengthM": 4349,
+    "turns": 10,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_estoril/track_data.json",
+    "credit": {
+      "title": "Autódromo do Estoril outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_jacarepagua",
+    "name": "Jacarepaguá",
+    "layout": "Outline (flat)",
+    "country": "Brazil",
+    "city": "Rio de Janeiro",
+    "lengthM": 5031,
+    "turns": 16,
+    "direction": "anticlockwise",
+    "dataUrl": "/tracks/outline_jacarepagua/track_data.json",
+    "credit": {
+      "title": "Autódromo Internacional Nelson Piquet outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_mugello",
+    "name": "Mugello",
+    "layout": "Outline (flat)",
+    "country": "Italy",
+    "city": "Scarperia",
+    "lengthM": 5245,
+    "turns": 15,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_mugello/track_data.json",
+    "credit": {
+      "title": "Autodromo Internazionale del Mugello outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
+  },
+  {
+    "id": "outline_buenos_aires",
+    "name": "Oscar y Juan Gálvez",
+    "layout": "Outline (flat)",
+    "country": "Argentina",
+    "city": "Buenos Aires",
+    "lengthM": 4322,
+    "turns": 16,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/outline_buenos_aires/track_data.json",
+    "credit": {
+      "title": "Autódromo Oscar y Juan Gálvez outline",
+      "author": "Tomislav Bacinger (f1-circuits)",
+      "url": "https://github.com/bacinger/f1-circuits",
+      "short": null,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/bacinger/f1-circuits/blob/master/LICENSE.md"
+    },
+    "quality": "sketchfab"
   }
 ]

@@ -1,6 +1,7 @@
 /**
  * Every circuit's pit lane (src/lib/sim/pit/pit-lane.ts), against its own lap:
  *   - the layouts with no pit lane have none (hill climbs, Dunsfold's teardrop, Spielberg's inner loop);
+ *     So have the map outline circuits (outline_*), whose source has none;
  *   - a car driven down the lane joins it at the entry, is in the speed-limit zone for most of it, reaches every pit box,
  *     and its lap position only goes forward, crossing the line at most once;
  *   - a car running wide on either side of the lap, 1 to 6 m past the road edge, is never in the lane except where the
@@ -45,7 +46,7 @@ for (const id of ids) {
   const track = getActiveTrackData(1200);
   const L = track.totalLengthM;
   const lane = track.pitLane;
-  if (NO_PIT_LANE.has(id)) {
+  if (NO_PIT_LANE.has(id) || id.startsWith("outline_")) {
     if (lane) fail(id, `expected no pit lane, got one of ${lane.rejoinM - lane.leaveM} m`);
     else console.log(`ok    ${id}: no pit lane`);
     continue;
