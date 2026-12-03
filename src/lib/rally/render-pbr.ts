@@ -732,6 +732,154 @@ export function buildCarModel(): CarModel {
   };
 }
 
+// ── Go-kart model ──────────────────────────────────────────────────────────────
+/** A detailed procedural go-kart: open steel-tube chassis, low CG, exposed engine */
+export function buildKartModel(): CarModel {
+  const root = new THREE.Group();
+
+  // Materials
+  const chassis = pbr(0x2a2a30, 0.6, 0.5); // dark steel tubes
+  const redFairing = new THREE.MeshStandardMaterial({ color: 0xd0231c, roughness: 0.4, metalness: 0.3 });
+  const rubber = pbr(0x1a1a1e, 0.95);
+  const chrome = pbr(0xd8dce0, 0.15, 0.9);
+  const seatMat = new THREE.MeshStandardMaterial({ color: 0x1a1a2a, roughness: 0.75, metalness: 0 });
+  const engineMat = pbr(0x555560, 0.5, 0.4);
+  const exhaustMat = pbr(0x888890, 0.35, 0.7);
+  const yellowBumper = pbr(0xf0c830, 0.5, 0.1);
+  const whitePlastic = pbr(0xe8e8e8, 0.6, 0);
+
+  const add = (geo: THREE.BufferGeometry, mat: THREE.Material, cs = true) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.castShadow = cs;
+    root.add(m);
+    return m;
+  };
+
+  // Kart dimensions: ~1.8m long, ~1.3m wide, sits very low
+  const tubeR = 0.018;
+  const tube = (x1: number, y1: number, z1: number, x2: number, y2: number, z2: number) => {
+    const len = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2 + (z2 - z1) ** 2);
+    const geo = new THREE.CylinderGeometry(tubeR, tubeR, len, 6);
+    const mesh = new THREE.Mesh(geo, chassis);
+    mesh.castShadow = true;
+    // Position at midpoint, orient toward endpoint
+    mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+    mesh.lookAt(x2, y2, z2);
+    mesh.rotateX(Math.PI / 2);
+    root.add(mesh);
+  };
+
+  // Main frame rails (two parallel tubes running the length)
+  for (const x of [-0.22, 0.22]) {
+    tube(x, 0.04, -0.85, x, 0.04, 0.85);
+    // Cross-members
+    tube(-0.22, 0.04, x * 2, 0.22, 0.04, x * 2);
+  }
+  // Front cross-members
+  tube(-0.32, 0.04, -0.75, 0.32, 0.04, -0.75);
+  tube(-0.32, 0.04, -0.6, 0.32, 0.04, -0.6);
+  // Rear cross-members
+  tube(-0.28, 0.04, 0.7, 0.28, 0.04, 0.7);
+  tube(-0.28, 0.04, 0.85, 0.28, 0.04, 0.85);
+  // Steering column
+  tube(0, 0.04, -0.6, 0, 0.26, -0.42);
+
+  // Floor pan
+  add(new THREE.BoxGeometry(0.44, 0.012, 1.3).translate(0, 0.034, 0.1), chassis, false);
+
+  // Front bumper (yellow plastic)
+  add(new THREE.BoxGeometry(0.9, 0.08, 0.04).translate(0, 0.08, -0.88), yellowBumper, false);
+  // Side bumpers
+  for (const x of [-0.46, 0.46]) {
+    add(new THREE.BoxGeometry(0.04, 0.06, 0.6).translate(x, 0.06, -0.2), yellowBumper, false);
+  }
+  // Rear bumper
+  add(new THREE.BoxGeometry(0.6, 0.06, 0.04).translate(0, 0.08, 0.92), yellowBumper, false);
+
+  // Front nose fairing
+  add(new THREE.BoxGeometry(0.52, 0.06, 0.25).translate(0, 0.1, -0.72), redFairing);
+  // Side pods (narrower fairings)
+  for (const x of [-0.38, 0.38]) {
+    add(new THREE.BoxGeometry(0.14, 0.08, 0.5).translate(x, 0.1, 0), redFairing, false);
+  }
+
+  // Seat (bucket shape — slightly reclined)
+  add(new THREE.BoxGeometry(0.3, 0.26, 0.4).translate(0, 0.17, 0.15), seatMat);
+  // Seat back
+  add(new THREE.BoxGeometry(0.3, 0.3, 0.06).translate(0, 0.34, 0.37), seatMat);
+
+  // Steering wheel (small round)
+  const steeringRim = new THREE.TorusGeometry(0.1, 0.012, 8, 20).translate(0, 0.26, -0.42);
+  add(steeringRim, chassis, false);
+
+  // Engine block (rear-mounted, exposed)
+  add(new THREE.BoxGeometry(0.22, 0.18, 0.2).translate(0.08, 0.14, 0.68), engineMat);
+  // Cylinder head
+  add(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 8).rotateZ(Math.PI / 2).translate(0.08, 0.26, 0.68), engineMat);
+  // Exhaust pipe
+  const exhaustPath = [
+    new THREE.Vector3(0.2, 0.12, 0.68),
+    new THREE.Vector3(0.35, 0.1, 0.72),
+    new THREE.Vector3(0.4, 0.14, 0.88),
+  ];
+  const exhaustCurve = new THREE.CatmullRomCurve3(exhaustPath);
+  add(new THREE.TubeGeometry(exhaustCurve, 10, 0.016, 6, false), exhaustMat, false);
+
+  // Chain guard
+  add(new THREE.BoxGeometry(0.04, 0.08, 0.2).translate(0.18, 0.06, 0.6), chassis, false);
+
+  // Number plate (white circle on the nose)
+  add(new THREE.CircleGeometry(0.08, 16).rotateY(Math.PI).translate(0, 0.14, -0.73), whitePlastic, false);
+
+  // Wheels — kart has small front wheels, larger rear
+  const frontWheelR = 0.13;
+  const rearWheelR = 0.14;
+  const frontWheelW = 0.1;
+  const rearWheelW = 0.18;
+
+  const wheelPositions = [
+    { x: -0.48, z: -0.65, r: frontWheelR, w: frontWheelW, front: true },
+    { x: 0.48, z: -0.65, r: frontWheelR, w: frontWheelW, front: true },
+    { x: -0.46, z: 0.72, r: rearWheelR, w: rearWheelW, front: false },
+    { x: 0.46, z: 0.72, r: rearWheelR, w: rearWheelW, front: false },
+  ];
+
+  const wheels = wheelPositions.map((wp) => {
+    const hub = new THREE.Group();
+    const spin = new THREE.Group();
+    const tyreGeo = new THREE.CylinderGeometry(wp.r, wp.r, wp.w, 20).rotateZ(Math.PI / 2);
+    const tyre = new THREE.Mesh(tyreGeo, rubber);
+    tyre.castShadow = true;
+    spin.add(tyre);
+    // Rim
+    const rimGeo = new THREE.CylinderGeometry(wp.r * 0.5, wp.r * 0.5, wp.w + 0.01, 14).rotateZ(Math.PI / 2);
+    spin.add(new THREE.Mesh(rimGeo, chrome));
+    hub.add(spin);
+    hub.position.set(wp.x, wp.r, wp.z);
+    root.add(hub);
+    return { hub, spin, wp };
+  });
+
+  return {
+    root,
+    update(car) {
+      root.position.copy(car.position);
+      root.quaternion.copy(car.quaternion);
+      car.wheels.forEach((state, i) => {
+        if (i >= wheels.length) return;
+        const { hub, spin, wp } = wheels[i];
+        hub.position.set(
+          wp.x,
+          state.local.y - (RALLY_CAR.reach - state.compression - RALLY_CAR.wheelRadius) + (wp.r - RALLY_CAR.wheelRadius),
+          wp.z,
+        );
+        hub.rotation.y = wp.front ? -car.steerAngle : 0;
+        spin.rotation.x = -state.angle;
+      });
+    },
+  };
+}
+
 // ── Dust / spray ───────────────────────────────────────────────────────────────
 export function buildSpray(): { points: THREE.Points; update(car: RallyCar, dt: number): void; dispose(): void } {
   const count = 900;
