@@ -4,7 +4,7 @@ import { withBasePath } from "@/lib/base-path";
 import { RallyAudio } from "./audio";
 import { Autopilot } from "./autopilot";
 import { RallyCar, type RallyInput } from "./physics";
-import { buildCarModel, buildSpray, buildStageScene } from "./render";
+import { buildCarModel, buildSpray, buildStageScene, setupLighting, updateShadowCamera, QUALITY_HIGH } from "./render-pbr";
 import { buildCircuit, buildStage, LOCATIONS, type LocationId } from "./stages";
 import { SURFACES } from "./surfaces";
 import { StageWorld } from "./world";
@@ -38,15 +38,12 @@ export async function startRally(canvas: HTMLCanvasElement, id: LocationId, onHu
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   const scene = new THREE.Scene();
-  const sky = id === "forest" ? 0x9fb4b8 : 0x9cc4e8;
-  scene.background = new THREE.Color(sky);
-  scene.fog = new THREE.Fog(sky, id === "forest" ? 50 : 150, id === "forest" ? 320 : 750);
-  scene.add(new THREE.HemisphereLight(0xdfeaff, 0x55503f, 1.5));
-  const sun = new THREE.DirectionalLight(0xfff1d6, 1.8);
-  sun.position.set(60, 90, 30);
-  scene.add(sun);
   const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 1200);
-  scene.add(buildStageScene(world, country, { density: 1 }));
+
+  // PBR lighting, shadows, sky, environment map
+  const lighting = setupLighting(renderer, scene, id, QUALITY_HIGH);
+
+  scene.add(buildStageScene(world, country, QUALITY_HIGH));
   const model = buildCarModel();
   scene.add(model.root);
   const spray = buildSpray();
@@ -154,6 +151,7 @@ export async function startRally(canvas: HTMLCanvasElement, id: LocationId, onHu
     model.update(car);
     spray.update(car, dt);
     audio.update(car, 0.8);
+    updateShadowCamera(lighting.sun, car.position);
     const forward = car.forward();
     forward.y = 0;
     forward.normalize();
@@ -195,6 +193,7 @@ export async function startRally(canvas: HTMLCanvasElement, id: LocationId, onHu
     document.removeEventListener("visibilitychange", onVisibility);
     audio.dispose();
     spray.dispose();
+    lighting.dispose();
     scene.traverse((o) => {
       const mesh = o as THREE.Mesh;
       mesh.geometry?.dispose();
