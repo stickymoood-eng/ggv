@@ -1,6 +1,7 @@
 /** The rally prototype's loop: input, physics, camera and drawing for one location */
 import * as THREE from "three";
 import { withBasePath } from "@/lib/base-path";
+import { DroneMode } from "@/lib/drone/mode";
 import { RallyAudio } from "./audio";
 import { Autopilot } from "./autopilot";
 import { RallyCar, type RallyInput } from "./physics";
@@ -71,9 +72,20 @@ export async function startRally(canvas: HTMLCanvasElement, id: LocationId, onHu
   reset(0);
   const cameraPosition = car.position.clone().add(new THREE.Vector3(0, 3, 7).applyQuaternion(car.quaternion));
 
+  // FPV drone mode (V key): flies the quad while the car is parked
+  const droneMode = new DroneMode({
+    scene,
+    camera,
+    carPose: () => ({ position: car.position, quaternion: car.quaternion }),
+    groundAt: (x, _z, _probeY) => world.height(x, _z),
+    driving: () => true,
+    refusal: () => null,
+  });
+
   const handled = new Set(["KeyW", "KeyS", "KeyA", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyC", "KeyR", "KeyT"]);
   const onKeyDown = (e: KeyboardEvent) => {
     audio.start();
+    if (droneMode.active && e.code !== "KeyV") return; // drone handles its own keys
     if (!handled.has(e.code) || e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
     keys.add(e.code);
@@ -129,6 +141,17 @@ export async function startRally(canvas: HTMLCanvasElement, id: LocationId, onHu
     previous = now;
     const dt = Math.min(0.05, elapsed);
     if (dt <= 0) return;
+
+    // While the quad flies, the car is parked — no physics or car camera
+    if (droneMode.active) {
+      const pads = [...(navigator.getGamepads?.() ?? [])].filter((p): p is Gamepad => !!p);
+      droneMode.frame(dt, pads, false, 0.8);
+      audio.update(car, 0); // silence the car
+      updateShadowCamera(lighting.sun, droneMode.physics.position);
+      renderer.render(scene, camera);
+      return;
+    }
+
     car.update(dt, readInput(dt), world);
     if (car.position.y < world.height(car.position.x, car.position.z) - 8) reset(lastIndex);
 
@@ -191,6 +214,7 @@ export async function startRally(canvas: HTMLCanvasElement, id: LocationId, onHu
     window.removeEventListener("pointerdown", onPointer);
     window.removeEventListener("resize", resize);
     document.removeEventListener("visibilitychange", onVisibility);
+    droneMode.dispose();
     audio.dispose();
     spray.dispose();
     lighting.dispose();

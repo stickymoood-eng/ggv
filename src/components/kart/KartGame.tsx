@@ -69,7 +69,7 @@ export function KartGame() {
           </div>
           <div className="absolute bottom-3 left-3 rounded bg-black/70 px-3 py-2 text-xs leading-5">
             <div>W/S throttle · A/D steer</div>
-            <div>C camera · R reset · T autopilot{hud.autopilot ? " (ON)" : ""}</div>
+            <div>C camera · R reset · T autopilot{hud.autopilot ? " (ON)" : ""} · V drone</div>
           </div>
         </>
       )}

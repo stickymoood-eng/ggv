@@ -70,7 +70,7 @@ export function RallyGame() {
           </div>
           <div className="absolute bottom-3 left-3 rounded bg-black/70 px-3 py-2 text-xs leading-5">
             <div>W/S throttle, brake and reverse · A/D steer · Space handbrake</div>
-            <div>C camera · R back on the road · T autopilot{hud.autopilot ? " (ON)" : ""}</div>
+            <div>C camera · R back on the road · T autopilot{hud.autopilot ? " (ON)" : ""} · V drone</div>
           </div>
         </>
       )}

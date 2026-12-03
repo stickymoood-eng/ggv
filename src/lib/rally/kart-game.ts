@@ -1,6 +1,7 @@
 /** The go-kart game loop: kart physics, PBR rendering, kart audio */
 import * as THREE from "three";
 import { withBasePath } from "@/lib/base-path";
+import { DroneMode } from "@/lib/drone/mode";
 import { KartAudio } from "./kart-audio";
 import { Autopilot } from "./autopilot";
 import { KART, KartCar } from "./kart-physics";
@@ -72,9 +73,20 @@ export async function startKart(canvas: HTMLCanvasElement, id: LocationId, onHud
   reset(0);
   const cameraPosition = car.position.clone().add(new THREE.Vector3(0, 1.5, 4).applyQuaternion(car.quaternion));
 
+  // FPV drone mode (V key): flies the quad while the kart is parked
+  const droneMode = new DroneMode({
+    scene,
+    camera,
+    carPose: () => ({ position: car.position, quaternion: car.quaternion }),
+    groundAt: (x, _z, _probeY) => world.height(x, _z),
+    driving: () => true,
+    refusal: () => null,
+  });
+
   const handled = new Set(["KeyW", "KeyS", "KeyA", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyC", "KeyR", "KeyT"]);
   const onKeyDown = (e: KeyboardEvent) => {
     audio.start();
+    if (droneMode.active && e.code !== "KeyV") return;
     if (!handled.has(e.code) || e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
     keys.add(e.code);
@@ -130,6 +142,17 @@ export async function startKart(canvas: HTMLCanvasElement, id: LocationId, onHud
     previous = now;
     const dt = Math.min(0.05, elapsed);
     if (dt <= 0) return;
+
+    // While the quad flies, the kart is parked
+    if (droneMode.active) {
+      const pads = [...(navigator.getGamepads?.() ?? [])].filter((p): p is Gamepad => !!p);
+      droneMode.frame(dt, pads, false, 0.8);
+      audio.update(car, 0);
+      updateShadowCamera(lighting.sun, droneMode.physics.position);
+      renderer.render(scene, camera);
+      return;
+    }
+
     car.update(dt, readInput(dt), world);
     if (car.position.y < world.height(car.position.x, car.position.z) - 8) reset(lastIndex);
 
@@ -193,6 +216,7 @@ export async function startKart(canvas: HTMLCanvasElement, id: LocationId, onHud
     window.removeEventListener("pointerdown", onPointer);
     window.removeEventListener("resize", resize);
     document.removeEventListener("visibilitychange", onVisibility);
+    droneMode.dispose();
     audio.dispose();
     spray.dispose();
     lighting.dispose();
