@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { KeyNav } from "@/components/select/KeyNav";
 
 export const metadata: Metadata = { title: "Choose a vehicle", alternates: { canonical: "/select" } };
 
@@ -73,6 +74,7 @@ const MODES: VehicleMode[] = [
 export default function SelectPage() {
   return (
     <main className="flex min-h-dvh w-full flex-col items-center gap-8 bg-lc-void px-4 py-10 text-white sm:px-6 sm:py-16">
+      <KeyNav />
       <div className="text-center">
         <h1 className="text-3xl font-bold sm:text-4xl">Choose your vehicle</h1>
         <p className="mt-2 text-sm text-white/50">Press a number key to jump straight in</p>
