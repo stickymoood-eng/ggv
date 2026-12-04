@@ -6,8 +6,6 @@ import { useRouter } from "next/navigation";
 /** Maps keyboard keys to routes for the vehicle select screen. */
 const KEY_MAP: Record<string, string> = {
   "1": "/play",
-  "2": "/rally",
-  "3": "/kart",
   v: "/play",   // FPV drone launches from F1 mode (V toggles once in-game)
 };
 

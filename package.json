@@ -31,6 +31,7 @@
     "i18n:add": "node --import tsx scripts/i18n/add-locale.ts"
   },
   "dependencies": {
+    "@dgreenheck/ez-tree": "^1.1.0",
     "@formatjs/icu-messageformat-parser": "3.5.23",
     "@simplewebauthn/browser": "^14.0.0",
     "@simplewebauthn/server": "^14.1.0",
