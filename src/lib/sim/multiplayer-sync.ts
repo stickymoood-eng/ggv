@@ -563,6 +563,14 @@ export class MultiplayerSyncManager {
   /** Guest: when the host's last lobby arrived (performance.now ms) */
   private lastHostLobbyMs = 0;
 
+  // --- Throttle / backpressure state (multiplayer hang fix) ---
+  /** When true, broadcastLobby will fire on the next update() tick instead of immediately */
+  private lobbyDirty = false;
+  /** Minimum ms between broadcastLobby sends (prevents storm when multiple peers join at once) */
+  private static readonly LOBBY_THROTTLE_MS = 50;
+  /** Maximum buffered bytes on a DataChannel before we skip sending to that peer */
+  private static readonly DC_BACKPRESSURE_BYTES = 256 * 1024; // 256 KiB
+
   // Reusable math temporaries
   private tempQuat0 = new THREE.Quaternion();
   private tempQuat1 = new THREE.Quaternion();
@@ -1434,6 +1442,10 @@ export class MultiplayerSyncManager {
       if (toPeerId !== undefined && entry.gamePeerId !== toPeerId) continue;
       const ch = channel === 'state' ? entry.dc : entry.ctl;
       if (ch && ch.readyState === 'open') {
+        // Backpressure: skip peers whose send buffer is overloaded to prevent main-thread stalls.
+        // State packets are expendable (the next one supersedes), control messages less so but still
+        // better dropped than stalling the game loop.
+        if (ch.bufferedAmount > MultiplayerSyncManager.DC_BACKPRESSURE_BYTES) continue;
         try {
           if (typeof serialized === 'string') ch.send(serialized);
           else ch.send(serialized);
@@ -1894,8 +1906,13 @@ export class MultiplayerSyncManager {
     return raw.map((p) => ({ ...p, code: codes.get(p.peerId) ?? p.code }));
   }
 
-  private broadcastLobby(): void {
+  /**
+   * Sends the lobby to all peers immediately. Most callers should use `scheduleLobbyBroadcast()` instead
+   * to coalesce rapid-fire updates (e.g. multiple peers joining at once) into a single send.
+   */
+  private broadcastLobbyNow(): void {
     if (!this.isHost) return;
+    this.lobbyDirty = false;
     this.lastLobbyMs = this.clock();
     const lobby: LobbyState = {
       hostId: this.localPeerId,
@@ -1910,6 +1927,23 @@ export class MultiplayerSyncManager {
     };
     this.setLobby(lobby);
     this.sendControl({ type: 'lobby', lobby });
+  }
+
+  /**
+   * Marks the lobby as dirty so the next update() tick (or the throttle timer) sends it.
+   * Coalesces rapid-fire calls (multiple peers joining, settings cascades) into one send,
+   * preventing the broadcastLobby storm that caused main-thread hangs.
+   */
+  private broadcastLobby(): void {
+    if (!this.isHost) return;
+    const now = this.clock();
+    // If enough time has passed since the last broadcast, send immediately (normal heartbeat path)
+    if (now - this.lastLobbyMs >= MultiplayerSyncManager.LOBBY_THROTTLE_MS) {
+      this.broadcastLobbyNow();
+    } else {
+      // Otherwise mark dirty — tickControl or the next update() will flush it
+      this.lobbyDirty = true;
+    }
   }
 
   private setLobby(lobby: LobbyState | null): void {
@@ -1971,6 +2005,8 @@ export class MultiplayerSyncManager {
       // A refused guest hears nothing more (it was told why on its own channel)
       if (entry.refused) continue;
       if (entry.ctl && entry.ctl.readyState === 'open') {
+        // Backpressure: skip peers whose control channel buffer is overloaded
+        if (entry.ctl.bufferedAmount > MultiplayerSyncManager.DC_BACKPRESSURE_BYTES) continue;
         try {
           entry.ctl.send(serialized);
         } catch {
@@ -2235,7 +2271,8 @@ export class MultiplayerSyncManager {
       ) {
         this.startRace();
       }
-      if (nowMs - this.lastLobbyMs > 3000) this.broadcastLobby();
+      // Flush a throttled lobby broadcast, or send the heartbeat
+      if (this.lobbyDirty || nowMs - this.lastLobbyMs > 3000) this.broadcastLobbyNow();
     }
   }
 
@@ -2802,7 +2839,7 @@ export class MultiplayerSyncManager {
           // Ignore postMessage failure
         }
       }
-      if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+      if (this.ws && this.ws.readyState === WebSocket.OPEN && this.ws.bufferedAmount < MultiplayerSyncManager.DC_BACKPRESSURE_BYTES) {
         try {
           this.ws.send(JSON.stringify(fullPacket));
         } catch {
@@ -2811,6 +2848,8 @@ export class MultiplayerSyncManager {
       }
       for (const entry of this.rtcPeers.values()) {
         if (entry.dc && entry.dc.readyState === 'open' && !entry.refused) {
+          // Backpressure: skip peers whose send buffer is backed up — the next packet supersedes this one
+          if (entry.dc.bufferedAmount > MultiplayerSyncManager.DC_BACKPRESSURE_BYTES) continue;
           try {
             entry.dc.send(binary);
           } catch {
