@@ -261,7 +261,7 @@ export function HomeScreen() {
 
         {/* Settings link */}
         <Link
-          href="/play"
+          href="/browse"
           prefetch={false}
           className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/50 transition-all duration-200 hover:border-lc-neon-purple/40 hover:bg-white/[0.06] hover:text-white/80"
         >
