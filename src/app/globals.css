@@ -128,75 +128,81 @@ html:lang(ar) * {
  * No hex value belongs in a component.
  */
 @theme {
-  /* Brand and focus */
-  --color-lc-volt: #ccff00; /* the cursor, the main action, the player */
-  --color-lc-volt-hi: #d9ff33; /* volt under the pointer */
-  --color-lc-volt-dim: #99bf00; /* volt pressed */
+  /* ═══════════════════════════════════════════════════════════════════
+   * NODRONE / GGV — Premium Gaming Design System
+   * Deep midnight palette with electric purple/cyan accents.
+   * Every component reads from these tokens; changing them here
+   * transforms the entire application at once.
+   * ═══════════════════════════════════════════════════════════════════ */
+
+  /* Brand and focus — electric purple replaces volt-green */
+  --color-lc-volt: #a855f7; /* the cursor, the main action, the player */
+  --color-lc-volt-hi: #c084fc; /* volt under the pointer */
+  --color-lc-volt-dim: #7c3aed; /* volt pressed */
 
   /* Meaning */
-  --color-lc-crimson: #ff2a3c; /* losing time, invalid, braking, alerts, destructive */
-  --color-lc-cyan: #00e5ff; /* information, an open panel, ERS and aero */
-  --color-lc-purple: #b845ff; /* overall fastest */
-  --color-lc-green: #00e676; /* personal best, gaining time, success */
-  --color-lc-amber: #ffb300; /* caution, warnings */
-  --color-lc-pink: #ff6b8a; /* third sector on maps */
-  /* Text in a soft badge: crimson and purple a quarter of the way to chalk, so they hold 4.5:1 on a 12 % fill */
-  --color-lc-crimson-hi: #fc5d6c;
-  --color-lc-purple-hi: #c772fe;
+  --color-lc-crimson: #ef4444; /* losing time, invalid, braking, alerts, destructive */
+  --color-lc-cyan: #22d3ee; /* information, an open panel, ERS and aero */
+  --color-lc-purple: #a78bfa; /* overall fastest */
+  --color-lc-green: #34d399; /* personal best, gaining time, success */
+  --color-lc-amber: #fbbf24; /* caution, warnings */
+  --color-lc-pink: #f472b6; /* third sector on maps */
+  --color-lc-crimson-hi: #f87171;
+  --color-lc-purple-hi: #c4b5fd;
 
-  /* Podium tiers (overhead nameplates, rankings) */
-  --color-lc-podium-gold: #ffd43b;
-  --color-lc-podium-silver: #cfd6e3;
-  --color-lc-podium-bronze: #e09152;
+  /* Podium tiers */
+  --color-lc-podium-gold: #fbbf24;
+  --color-lc-podium-silver: #cbd5e1;
+  --color-lc-podium-bronze: #d97706;
 
-  /* Colour-blind palettes only (palette.css): the pairs that stay apart without red against green */
-  --color-lc-azure: #4da6ff;
-  --color-lc-tangerine: #ff8a1f;
-  --color-lc-lemon: #f2e24a;
-  --color-lc-copper: #d98162; /* best, apart from caution, the player's volt and information in red-green vision */
+  /* Colour-blind safe alternates */
+  --color-lc-azure: #60a5fa;
+  --color-lc-tangerine: #fb923c;
+  --color-lc-lemon: #fde047;
+  --color-lc-copper: #d97706;
 
-  /* Surfaces, darkest first */
-  --color-lc-well: #050608; /* inset wells inside a card: inputs, stat tiles */
-  --color-lc-void: #08090d; /* the canvas, ink on volt */
-  --color-lc-carbon: #11131a; /* panels and cards */
-  --color-lc-titanium: #1b1f2b; /* raised wells, slider track, an off switch */
-  --color-lc-line: #262b3d; /* hairlines inside a sheet, a chosen pill */
-  --color-lc-keyline: #3a4157; /* key caps, prompt outlines, hairline under the pointer */
+  /* Surfaces — deep midnight blues, darkest first */
+  --color-lc-well: #020617; /* inset wells inside a card: inputs, stat tiles */
+  --color-lc-void: #030712; /* the canvas, ink on volt */
+  --color-lc-carbon: #0a0e1a; /* panels and cards */
+  --color-lc-titanium: #111827; /* raised wells, slider track, an off switch */
+  --color-lc-line: #1e293b; /* hairlines inside a sheet, a chosen pill */
+  --color-lc-keyline: #334155; /* key caps, prompt outlines, hairline under the pointer */
 
-  /* Text, dimmest first */
-  --color-lc-dim: #5b6275; /* placeholders, disabled text */
-  --color-lc-slate: #8e96aa; /* labels, secondary text */
-  --color-lc-fog: #c5cbd8; /* body copy on dark sheets */
-  --color-lc-chalk: #f5f7fa; /* primary text */
+  /* Text — cool slate progression */
+  --color-lc-dim: #475569; /* placeholders, disabled text */
+  --color-lc-slate: #94a3b8; /* labels, secondary text */
+  --color-lc-fog: #cbd5e1; /* body copy on dark sheets */
+  --color-lc-chalk: #f1f5f9; /* primary text */
 
-  /* Shape */
-  --radius-lc-sheet: 26px; /* a sheet over the scene */
-  --radius-lc-card: 20px; /* a card inside a sheet */
-  --radius-lc-tile: 16px; /* choice tiles, content cards, rail entries, cards nested in a card */
-  --radius-lc-row: 12px; /* setting rows, wells, inputs */
-  --radius-lc-nub: 8px; /* badges, small tiles inside a row or a HUD panel */
+  /* Shape — slightly tighter, more modern */
+  --radius-lc-sheet: 20px; /* a sheet over the scene */
+  --radius-lc-card: 16px; /* a card inside a sheet */
+  --radius-lc-tile: 12px; /* choice tiles, content cards, rail entries */
+  --radius-lc-row: 10px; /* setting rows, wells, inputs */
+  --radius-lc-nub: 6px; /* badges, small tiles inside a row or a HUD panel */
 
-  /* Depth: one shadow per level, hairline or shadow but not both for the same edge */
-  --shadow-lc-pop: 0 10px 28px rgba(0, 0, 0, 0.52); /* popovers, toasts, HUD panels */
-  --shadow-lc-sheet: 0 24px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --shadow-lc-focus: 0 0 0 3px rgba(204, 255, 0, 0.18); /* the cursor's halo */
+  /* Depth — purple-tinted shadows */
+  --shadow-lc-pop: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 1px rgba(168, 85, 247, 0.15);
+  --shadow-lc-sheet: 0 24px 64px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(168, 85, 247, 0.08);
+  --shadow-lc-focus: 0 0 0 3px rgba(168, 85, 247, 0.3); /* purple cursor halo */
 
-  /* Motion: 200 ms on this curve for every state change */
-  --ease-lc: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Motion */
+  --ease-lc: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Gaming UI accent layer — purple/cyan neon, used on the home/select screen */
-  --color-lc-neon-purple: #9b30ff;
-  --color-lc-neon-purple-hi: #b366ff;
-  --color-lc-neon-purple-dim: #7a1fcc;
-  --color-lc-neon-cyan: #00e5ff;
-  --color-lc-neon-cyan-hi: #33ebff;
-  --color-lc-neon-cyan-dim: #00b8cc;
-  --color-lc-neon-pink: #ff2eaa;
-  --color-lc-glass: rgba(10, 8, 24, 0.72);
-  --color-lc-glass-hi: rgba(18, 14, 38, 0.82);
-  --color-lc-glass-border: rgba(155, 48, 255, 0.25);
-  --shadow-lc-neon-purple: 0 0 24px rgba(155, 48, 255, 0.35), 0 0 80px rgba(155, 48, 255, 0.12);
-  --shadow-lc-neon-cyan: 0 0 24px rgba(0, 229, 255, 0.35), 0 0 80px rgba(0, 229, 255, 0.12);
+  /* Gaming accent layer */
+  --color-lc-neon-purple: #a855f7;
+  --color-lc-neon-purple-hi: #c084fc;
+  --color-lc-neon-purple-dim: #7c3aed;
+  --color-lc-neon-cyan: #22d3ee;
+  --color-lc-neon-cyan-hi: #67e8f9;
+  --color-lc-neon-cyan-dim: #06b6d4;
+  --color-lc-neon-pink: #ec4899;
+  --color-lc-glass: rgba(3, 7, 18, 0.78);
+  --color-lc-glass-hi: rgba(10, 14, 26, 0.88);
+  --color-lc-glass-border: rgba(168, 85, 247, 0.2);
+  --shadow-lc-neon-purple: 0 0 20px rgba(168, 85, 247, 0.3), 0 0 60px rgba(168, 85, 247, 0.1);
+  --shadow-lc-neon-cyan: 0 0 20px rgba(34, 211, 238, 0.3), 0 0 60px rgba(34, 211, 238, 0.1);
 }
 
 /* Faces, set on <html> by next/font (layout.tsx) */
