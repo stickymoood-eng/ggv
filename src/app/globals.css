@@ -183,6 +183,20 @@ html:lang(ar) * {
 
   /* Motion: 200 ms on this curve for every state change */
   --ease-lc: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Gaming UI accent layer — purple/cyan neon, used on the home/select screen */
+  --color-lc-neon-purple: #9b30ff;
+  --color-lc-neon-purple-hi: #b366ff;
+  --color-lc-neon-purple-dim: #7a1fcc;
+  --color-lc-neon-cyan: #00e5ff;
+  --color-lc-neon-cyan-hi: #33ebff;
+  --color-lc-neon-cyan-dim: #00b8cc;
+  --color-lc-neon-pink: #ff2eaa;
+  --color-lc-glass: rgba(10, 8, 24, 0.72);
+  --color-lc-glass-hi: rgba(18, 14, 38, 0.82);
+  --color-lc-glass-border: rgba(155, 48, 255, 0.25);
+  --shadow-lc-neon-purple: 0 0 24px rgba(155, 48, 255, 0.35), 0 0 80px rgba(155, 48, 255, 0.12);
+  --shadow-lc-neon-cyan: 0 0 24px rgba(0, 229, 255, 0.35), 0 0 80px rgba(0, 229, 255, 0.12);
 }
 
 /* Faces, set on <html> by next/font (layout.tsx) */
