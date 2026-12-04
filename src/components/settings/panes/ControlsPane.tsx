@@ -49,6 +49,7 @@ export function DeviceTab() {
 export const KeyboardTab = KeyboardSetup;
 export const ControllerTab = ControllerSetup;
 export const WheelTab = () => <WheelSetup first />;
+export { DroneTab } from "./DronePane";
 
 export function TouchTab() {
   const tx = useTranslations("settings.controls");

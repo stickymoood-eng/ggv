@@ -1,8 +1,17 @@
 /**
  * Drone sticks from a radio in USB joystick mode, a game controller or the keyboard.
  * A radio's channel order differs between setups, so it can be calibrated (key 0); the default is AETR.
+ *
+ * Keyboard bindings and gamepad tuning (deadzone, expo, rates) are user-configurable via DroneSettings.
  */
 import type { DroneSticks } from "./physics";
+import {
+  applyExpo,
+  loadDroneSettings,
+  type DroneKeyMap,
+  type DroneGamepadSettings,
+  type DroneSettings,
+} from "./drone-settings";
 
 export const DRONE_AXES_KEY = "bugesera.droneAxes";
 
@@ -96,31 +105,52 @@ const deadzone = (v: number, d: number) => (Math.abs(v) < d ? 0 : (v - Math.sign
 const clamp = (v: number) => Math.max(-1, Math.min(1, v));
 
 /** A pad with the browser's standard mapping is a game controller; anything else with 4 axes is taken as a radio */
-export function padSticks(pad: DronePad, map: RadioMap): DroneSticks | null {
+export function padSticks(pad: DronePad, map: RadioMap, gp?: DroneGamepadSettings): DroneSticks | null {
   const a = pad.axes;
   if (a.length < 4) return null;
+  const dz = gp?.deadzone ?? 0.08;
   if (pad.mapping === "standard") {
     // Left stick: throttle (only above centre, the stick springs back) and yaw. Right stick: pitch and roll.
     return {
-      throttle: Math.max(0, deadzone(-a[1], 0.08)),
-      yaw: deadzone(a[0], 0.08),
-      pitch: deadzone(-a[3], 0.08),
-      roll: deadzone(a[2], 0.08),
+      throttle: Math.max(0, applyExpo(deadzone(-a[1], dz), gp?.throttleExpo ?? 0)),
+      yaw: applyExpo(deadzone(a[0], dz), gp?.yaw.expo ?? 0),
+      pitch: applyExpo(deadzone(-a[3], dz), gp?.pitch.expo ?? 0),
+      roll: applyExpo(deadzone(a[2], dz), gp?.roll.expo ?? 0),
     };
   }
   const read = (m: AxisMap) => clamp((a[m.index] ?? 0) * m.sign);
   return {
-    throttle: (read(map.throttle) + 1) / 2,
-    yaw: deadzone(read(map.yaw), 0.02),
-    pitch: deadzone(read(map.pitch), 0.02),
-    roll: deadzone(read(map.roll), 0.02),
+    throttle: applyExpo((read(map.throttle) + 1) / 2, gp?.throttleExpo ?? 0),
+    yaw: applyExpo(deadzone(read(map.yaw), dz), gp?.yaw.expo ?? 0),
+    pitch: applyExpo(deadzone(read(map.pitch), dz), gp?.pitch.expo ?? 0),
+    roll: applyExpo(deadzone(read(map.roll), dz), gp?.roll.expo ?? 0),
   };
 }
 
-/** Keyboard, Mode 2 layout: W/S throttle (it stays where left), A/D yaw, arrows pitch and roll, Space cuts */
+/**
+ * Keyboard drone sticks with user-configurable key bindings.
+ * Bindings are read from DroneSettings; throttle rate and stick smoothing are also configurable.
+ */
 export class KeyboardSticks {
   readonly held = new Set<string>();
   private readonly s: DroneSticks = { throttle: 0, roll: 0, pitch: 0, yaw: 0 };
+  private keys: DroneKeyMap;
+  private throttleRate: number;
+  private stickSmoothing: number;
+
+  constructor(settings?: DroneSettings) {
+    const cfg = settings ?? loadDroneSettings();
+    this.keys = cfg.keys;
+    this.throttleRate = cfg.flight.keyThrottleRate;
+    this.stickSmoothing = cfg.flight.keyStickSmoothing;
+  }
+
+  /** Hot-reload settings without restarting the drone */
+  updateSettings(settings: DroneSettings): void {
+    this.keys = settings.keys;
+    this.throttleRate = settings.flight.keyThrottleRate;
+    this.stickSmoothing = settings.flight.keyStickSmoothing;
+  }
 
   reset(): void {
     this.held.clear();
@@ -129,11 +159,15 @@ export class KeyboardSticks {
 
   read(dtS: number): DroneSticks {
     const h = (code: string) => (this.held.has(code) ? 1 : 0);
-    this.s.throttle = h("Space") ? 0 : Math.max(0, Math.min(1, this.s.throttle + (h("KeyW") - h("KeyS")) * 0.7 * dtS));
-    const toward = (now: number, target: number) => now + (target - now) * (1 - Math.exp(-dtS / 0.09));
-    this.s.yaw = toward(this.s.yaw, (h("KeyD") - h("KeyA")) * 0.5);
-    this.s.pitch = toward(this.s.pitch, (h("ArrowUp") - h("ArrowDown")) * 0.55);
-    this.s.roll = toward(this.s.roll, (h("ArrowRight") - h("ArrowLeft")) * 0.55);
+    const k = this.keys;
+    this.s.throttle = h(k.throttleCut)
+      ? 0
+      : Math.max(0, Math.min(1, this.s.throttle + (h(k.throttleUp) - h(k.throttleDown)) * this.throttleRate * dtS));
+    const toward = (now: number, target: number) =>
+      now + (target - now) * (1 - Math.exp(-dtS / this.stickSmoothing));
+    this.s.yaw = toward(this.s.yaw, (h(k.yawRight) - h(k.yawLeft)) * 0.5);
+    this.s.pitch = toward(this.s.pitch, (h(k.pitchForward) - h(k.pitchBack)) * 0.55);
+    this.s.roll = toward(this.s.roll, (h(k.rollRight) - h(k.rollLeft)) * 0.55);
     return this.s;
   }
 }

@@ -25,7 +25,7 @@ import { t } from "@/i18n/runtime";
 import { SettingsEnvProvider, type SettingsEnv } from "./env";
 import { AdvancedOnly } from "./fields";
 import { AssistsTab, SteeringHelpTab } from "./panes/DrivingPane";
-import { ControllerTab, DeviceTab, KeyboardTab, TouchTab, WheelTab } from "./panes/ControlsPane";
+import { ControllerTab, DeviceTab, DroneTab, KeyboardTab, TouchTab, WheelTab } from "./panes/ControlsPane";
 import { CameraTab, GraphicsTab, HudTab, InterfaceTab, ScreensTab } from "./panes/DisplayPane";
 import { AudioPane } from "./panes/AudioPane";
 import { DataTab, DriverTab } from "./panes/ProfilePane";
@@ -81,6 +81,7 @@ const CATEGORIES: readonly CategoryDef[] = [
       { id: "controller", get label() { return t("settings.screen.tabs.controls.controller"); }, render: () => <ControllerTab /> },
       { id: "wheel", get label() { return t("settings.screen.tabs.controls.wheel"); }, render: () => <WheelTab /> },
       { id: "touch", get label() { return t("settings.screen.tabs.controls.touch"); }, render: () => <TouchTab /> },
+      { id: "drone", label: "Drone", render: () => <DroneTab /> },
     ],
   },
   {

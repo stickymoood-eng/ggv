@@ -7,10 +7,7 @@ import { DroneAudio } from "./audio";
 import { DroneCourse } from "./course";
 import { KeyboardSticks, loadRadioMap, padSticks, RadioCalibration, saveRadioMap, type DronePad, type RadioMap } from "./input";
 import { DronePhysics, DRONE_PRESETS, type DronePresetId, type DroneSticks, type DroneWorld } from "./physics";
-
-/** Upward tilt of the FPV camera */
-const CAMERA_TILT_RAD = (25 * Math.PI) / 180;
-const FPV_FOV = 100;
+import { loadDroneSettings, saveDroneSettings, type DroneSettings } from "./drone-settings";
 
 export interface DroneHost {
   scene: THREE.Scene;
@@ -29,7 +26,8 @@ export class DroneMode {
   readonly physics = new DronePhysics();
   private presetId: DronePresetId = "freestyle5";
   private chase = false;
-  private readonly keys = new KeyboardSticks();
+  private settings: DroneSettings;
+  private readonly keys: KeyboardSticks;
   private readonly audio = new DroneAudio();
   private readonly course = new DroneCourse();
   private radioMap: RadioMap = loadRadioMap();
@@ -44,10 +42,16 @@ export class DroneMode {
   private heading = 0;
   private readonly world: DroneWorld;
   private readonly tmp = new THREE.Vector3();
-  private readonly tilt = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), CAMERA_TILT_RAD);
+  private tilt: THREE.Quaternion;
   private body: THREE.Group | null = null;
 
   constructor(private readonly host: DroneHost) {
+    this.settings = loadDroneSettings();
+    this.keys = new KeyboardSticks(this.settings);
+    this.tilt = new THREE.Quaternion().setFromAxisAngle(
+      new THREE.Vector3(1, 0, 0),
+      (this.settings.camera.tiltDeg * Math.PI) / 180,
+    );
     this.world = {
       groundAt: (x, z, y) => host.groundAt(x, z, y),
       hitsObstacle: (p, r) => this.course.hits(p, r),
@@ -55,6 +59,18 @@ export class DroneMode {
     window.addEventListener("keydown", this.onKeyDown, true);
     window.addEventListener("keyup", this.onKeyUp, true);
     window.addEventListener("blur", this.onBlur);
+  }
+
+  /** Hot-reload settings (called from the settings UI without restarting the game) */
+  applySettings(s: DroneSettings): void {
+    this.settings = s;
+    this.keys.updateSettings(s);
+    this.tilt.setFromAxisAngle(new THREE.Vector3(1, 0, 0), (s.camera.tiltDeg * Math.PI) / 180);
+    saveDroneSettings(s);
+  }
+
+  getSettings(): DroneSettings {
+    return this.settings;
   }
 
   toggle(): void {
@@ -83,8 +99,8 @@ export class DroneMode {
     this.body = buildQuad();
     this.host.scene.add(this.body);
     this.active = true;
-    // The keyboard starts self-levelled; a radio flies acro (frame() switches when it first sees one)
-    this.physics.angleMode = true;
+    // Angle mode preference comes from settings; a radio overrides it on first detection
+    this.physics.angleMode = this.settings.flight.keyboardAngleMode;
     this.radioSeen = false;
     this.savedFov = this.host.camera.fov;
     this.savedNear = this.host.camera.near;
@@ -127,12 +143,12 @@ export class DroneMode {
     const pad = pads.find((p): p is DronePad => !!p && p.axes.length >= 4) ?? null;
     const isRadio = !!pad && pad.mapping !== "standard";
     if (isRadio && !this.radioSeen) {
-      // A radio flies acro; the keyboard starts self-levelled
+      // Radio angle mode preference from settings
       this.radioSeen = true;
-      this.physics.angleMode = false;
+      this.physics.angleMode = this.settings.flight.radioAngleMode;
     }
     let sticks: DroneSticks = this.keys.read(frozen ? 0 : dtS);
-    const fromPad = pad ? padSticks(pad, this.radioMap) : null;
+    const fromPad = pad ? padSticks(pad, this.radioMap, this.settings.gamepad) : null;
     const keyboardBusy = this.keys.held.size > 0 || sticks.throttle > 0;
     if (fromPad && (isRadio || !keyboardBusy)) sticks = fromPad;
 
@@ -179,8 +195,9 @@ export class DroneMode {
       camera.position.copy(d.position).add(this.tmp.set(0, 0.03, -0.04).applyQuaternion(d.quaternion));
       camera.quaternion.copy(d.quaternion).multiply(this.tilt);
     }
-    if (camera.fov !== FPV_FOV || camera.near !== 0.05) {
-      camera.fov = FPV_FOV;
+    const targetFov = this.settings.camera.fovDeg;
+    if (camera.fov !== targetFov || camera.near !== 0.05) {
+      camera.fov = targetFov;
       camera.near = 0.05;
       camera.updateProjectionMatrix();
     }
@@ -204,12 +221,16 @@ export class DroneMode {
     this.keys.held.add(e.code);
     this.audio.start();
     if (e.repeat) return;
-    if (e.code === "KeyR") this.respawn();
-    else if (e.code === "KeyC") this.chase = !this.chase;
-    else if (e.code === "Digit1") this.setPreset("freestyle5");
-    else if (e.code === "Digit2") this.setPreset("cinewhoop35");
-    else if (e.code === "Digit3") this.physics.angleMode = !this.physics.angleMode;
-    else if (e.code === "Digit0") {
+    const k = this.settings.keys;
+    if (e.code === k.respawn) this.respawn();
+    else if (e.code === k.toggleView) this.chase = !this.chase;
+    else if (e.code === k.preset1) this.setPreset("freestyle5");
+    else if (e.code === k.preset2) this.setPreset("cinewhoop35");
+    else if (e.code === k.toggleAngleMode) this.physics.angleMode = !this.physics.angleMode;
+    else if (e.code === k.arm) {
+      this.physics.armed = !this.physics.armed;
+      this.toast(this.physics.armed ? "ARMED" : "DISARMED");
+    } else if (e.code === k.calibrateRadio) {
       this.calibration = this.calibration ? null : new RadioCalibration();
       this.physics.armed = false;
     }
@@ -267,10 +288,12 @@ export class DroneMode {
             ? this.message
             : "+";
     const alt = d.position.y - this.spawn.y;
+    const kn = (code: string) => code.replace("Key", "").replace("Digit", "").replace("Arrow", "");
+    const k = this.settings.keys;
     bottom.textContent =
       `${(d.velocity.length() * 3.6).toFixed(0)} km/h   ALT ${alt.toFixed(1)} m   THR ${(s.throttle * 100).toFixed(0)}%\n` +
-      "W/S throttle  A/D yaw  Arrows pitch/roll  Space cut\n" +
-      "V car  R reset  C view  1/2 drone  3 acro/angle  0 calibrate radio";
+      `${kn(k.throttleUp)}/${kn(k.throttleDown)} throttle  ${kn(k.yawLeft)}/${kn(k.yawRight)} yaw  ${kn(k.pitchForward)}/${kn(k.pitchBack)} pitch  ${kn(k.rollLeft)}/${kn(k.rollRight)} roll  ${kn(k.throttleCut)} cut\n` +
+      `V car  ${kn(k.respawn)} reset  ${kn(k.toggleView)} view  ${kn(k.preset1)}/${kn(k.preset2)} drone  ${kn(k.toggleAngleMode)} acro/angle  ${kn(k.calibrateRadio)} calibrate`;
   }
 
   dispose(): void {
